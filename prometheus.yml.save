@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Prometheus自身のメトリクスを収集するジョブ
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['prometheus:9090']
+
+  # Node Exporterのメトリクスを収集するジョブ
+  - job_name: 'node_exporter'
+    static_configs:
+      - targets: ['nodeexporter:9100']
+
+  # Process Exporterのメトリクスを収集するジョブ
+  - job_name: 'process-exporter'
+    static_configs:
+      - targets: ['processexporter:9256']
+
+  - job_name: "node"
+    static_configs:
+      - targets: ["192.168.0.218:9100"]
+        labels:
+          my_hostname: "Worker1 (GW)"
+
+          - "10.0.10.2:9100"
+          - "10.0.20.2:9100"
+          - "10.0.30.2:9100"
+          - "10.0.40.2:9100"
+
